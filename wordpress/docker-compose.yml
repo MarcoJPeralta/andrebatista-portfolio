@@ -1,0 +1,32 @@
+# Optional: a throwaway WordPress to try the mu-plugin without Local.
+#   cd wordpress && docker compose up -d      → http://localhost:8088/wp-admin (finish the install there)
+#   then in the Next.js .env.local:           WORDPRESS_URL=http://localhost:8088
+services:
+  db:
+    image: mariadb:11
+    environment:
+      MARIADB_DATABASE: wordpress
+      MARIADB_USER: wordpress
+      MARIADB_PASSWORD: wordpress
+      MARIADB_ROOT_PASSWORD: wordpress
+    volumes: [db:/var/lib/mysql]
+
+  wordpress:
+    image: wordpress:6-php8.3-apache
+    depends_on: [db]
+    ports: ["8088:80"]
+    environment:
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_NAME: wordpress
+      WORDPRESS_DB_USER: wordpress
+      WORDPRESS_DB_PASSWORD: wordpress
+      WORDPRESS_CONFIG_EXTRA: |
+        define( 'ANDRE_FRONTEND_URL', 'http://localhost:3000' );
+        define( 'ANDRE_REVALIDATE_SECRET', 'local-dev-secret' );
+    volumes:
+      - wp:/var/www/html
+      - ./mu-plugins:/var/www/html/wp-content/mu-plugins
+
+volumes:
+  db:
+  wp:

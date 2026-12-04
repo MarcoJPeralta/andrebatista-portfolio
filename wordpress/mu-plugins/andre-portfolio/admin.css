@@ -1,0 +1,10 @@
+.andre-box label { display: block; font-weight: 600; }
+.andre-box input[type="text"], .andre-box input[type="url"], .andre-box input[type="number"], .andre-box textarea { display: block; width: 100%; margin-top: 4px; font-weight: 400; }
+.andre-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.andre-box .andre-check { font-weight: 400; }
+.andre-box h4 { margin: 24px 0 4px; }
+.andre-hero__preview img { max-width: 320px; height: auto; display: block; margin: 8px 0; border-radius: 4px; }
+.andre-gallery__list { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 12px; }
+.andre-gallery__list li { position: relative; margin: 0; cursor: move; }
+.andre-gallery__list img { width: 96px; height: 96px; object-fit: cover; border-radius: 4px; display: block; }
+.andre-gallery__list button { position: absolute; top: 4px; right: 4px; width: 22px; height: 22px; border: 0; border-radius: 50%; background: rgb(0 0 0 / .7); color: #fff; cursor: pointer; line-height: 1; }
